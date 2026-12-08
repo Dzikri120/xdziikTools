@@ -1,0 +1,7 @@
+{
+  "name": "xdziikTools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HD Foto dan TikTok Downloader untuk Vercel",
+  "engines": { "node": "20.x" }
+}
