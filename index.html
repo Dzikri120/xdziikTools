@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xdziikTools | Online Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#home" class="logo">xdziikTools.</a>
+  <nav class="links"><a href="#home">Home</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#developer">Developer</a></nav>
+  <button id="theme" class="ghost" aria-label="Ganti tema">Tema</button>
+</header>
+
+<section id="home" class="hero">
+  <p class="eyebrow">Selamat datang di</p>
+  <h1>xdziikTools</h1>
+  <p class="lead">Kumpulan alat untuk foto, video, PDF, dan unduhan. Sebagian besar diproses langsung di browser kamu.</p>
+  <div class="cta"><a class="btn main" href="#tools">Mulai Pakai</a><a class="btn line" href="#about">Tentang</a></div>
+</section>
+
+<section id="tools" class="sec">
+  <p class="eyebrow">Pilih alat</p>
+  <h2>Tools</h2>
+  <p class="sub">Ketuk salah satu kartu untuk membukanya.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="hd" class="on"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></i><b>HD Foto</b><span>Perbesar dan pertajam</span></button>
+    <button role="tab" data-tab="bg"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.1 8.1 12.8 12.8M14.8 9.2 20 4M8.1 15.9 12 12"/></svg></i><b>Hapus Background</b><span>Jadi PNG transparan</span></button>
+    <button role="tab" data-tab="img"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg></i><b>Kompres Foto</b><span>Resize dan konversi</span></button>
+    <button role="tab" data-tab="pdf"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><b>PDF</b><span>Foto ke PDF, gabung PDF</span></button>
+    <button role="tab" data-tab="qr"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14v2M14 19h2M19 19h2v2"/></svg></i><b>QR Code</b><span>Dari teks atau link</span></button>
+    <button role="tab" data-tab="vid"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM3 9h18M7 5l3 4M14 5l3 4"/></svg></i><b>Video</b><span>Ke MP3 atau GIF</span></button>
+    <button role="tab" data-tab="tiktok"><i class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></i><b>TikTok</b><span>Unduh video dan audio</span></button>
+  </nav>
+
+  <div id="work">
+  <section id="hd" class="panel on">
+    <h3>Perbesar dan pertajam foto</h3>
+    <p class="hint">Diproses di browser, foto tidak diunggah. Ini pembesaran biasa, bukan AI.</p>
+    <input type="file" id="hd-file" accept="image/*">
+    <div class="row">
+      <select id="hd-scale"><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option></select>
+      <select id="hd-sharp"><option value="0.35">Tajam halus</option><option value="0.6" selected>Tajam sedang</option><option value="0.9">Tajam kuat</option></select>
+      <button id="hd-go" class="main">Proses foto</button>
+    </div>
+    <div class="status" id="hd-status"></div><div class="result" id="hd-out"></div>
+  </section>
+
+  <section id="bg" class="panel">
+    <h3>Hapus background</h3>
+    <p class="hint">Model AI berjalan di browser. Pertama kali dipakai perlu mengunduh model (puluhan MB), jadi agak lama.</p>
+    <input type="file" id="bg-file" accept="image/*">
+    <div class="row"><button id="bg-go" class="main">Hapus background</button></div>
+    <div class="status" id="bg-status"></div><div class="result" id="bg-out"></div>
+  </section>
+
+  <section id="img" class="panel">
+    <h3>Kompres, resize, dan konversi foto</h3>
+    <p class="hint">Bisa banyak foto sekaligus. Data lokasi dan EXIF otomatis terhapus.</p>
+    <input type="file" id="img-file" accept="image/*" multiple>
+    <div class="row">
+      <select id="img-fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+      <select id="img-max"><option value="0">Ukuran asli</option><option value="1920">Maks 1920 px</option><option value="1280">Maks 1280 px</option><option value="800">Maks 800 px</option></select>
+      <select id="img-q"><option value="0.9">Kualitas tinggi</option><option value="0.75" selected>Sedang</option><option value="0.5">Hemat</option></select>
+    </div>
+    <div class="row"><button id="img-go" class="main">Proses</button></div>
+    <div class="status" id="img-status"></div><div class="result" id="img-out"></div>
+  </section>
+
+  <section id="pdf" class="panel">
+    <h3>Foto ke PDF dan gabung PDF</h3>
+    <p class="hint">Urutan file mengikuti urutan pilihanmu.</p>
+    <select id="pdf-mode"><option value="img">Foto ke PDF</option><option value="pdf">Gabung PDF</option></select>
+    <div class="row"><input type="file" id="pdf-file" accept="image/*" multiple></div>
+    <div class="row"><button id="pdf-go" class="main">Buat PDF</button></div>
+    <div class="status" id="pdf-status"></div><div class="result" id="pdf-out"></div>
+  </section>
+
+  <section id="qr" class="panel">
+    <h3>Buat QR Code</h3>
+    <div class="row"><input type="url" id="qr-text" placeholder="Teks atau link"><button id="qr-go" class="main">Buat</button></div>
+    <div class="status" id="qr-status"></div><div class="result" id="qr-out"></div>
+  </section>
+
+  <section id="vid" class="panel">
+    <h3>Video ke MP3 atau GIF</h3>
+    <p class="hint">MP3 dari seluruh audio video (maks 100 MB). GIF diambil dari 8 detik pertama.</p>
+    <input type="file" id="vid-file" accept="video/*">
+    <div class="row">
+      <select id="vid-mode"><option value="mp3">Ke MP3</option><option value="gif">Ke GIF</option></select>
+      <button id="vid-go" class="main">Proses</button>
+    </div>
+    <div class="status" id="vid-status"></div><div class="result" id="vid-out"></div>
+  </section>
+
+  <section id="tiktok" class="panel">
+    <h3>Unduh video TikTok</h3>
+    <div class="row"><input type="url" id="tt-url" placeholder="Tempel link TikTok"><button id="tt-go" class="main">Cari</button></div>
+    <div class="status" id="tt-status"></div><div class="result" id="tt-out"></div>
+  </section>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <p class="eyebrow">Tentang</p>
+  <h2>Kenapa xdziikTools?</h2>
+  <div class="chips">
+    <div class="chip"><i>🔒</i><b>Privat</b><span>Foto dan video diproses di perangkatmu</span></div>
+    <div class="chip"><i>⚡</i><b>Cepat</b><span>Tanpa daftar dan tanpa antre</span></div>
+    <div class="chip"><i>🆓</i><b>Gratis</b><span>Tidak ada biaya atau watermark</span></div>
+  </div>
+</section>
+
+
+<section id="developer" class="sec developer-section">
+  <p class="eyebrow">Get in touch</p>
+  <h2>Hubungi Developer</h2>
+  <p class="developer-desc">Ada pertanyaan, menemukan bug, atau punya saran? Silakan hubungi saya melalui kontak berikut.</p>
+
+  <div class="developer-contact">
+    <a class="developer-card" href="mailto:dzikfineshyt@gmail.com">
+      <span class="developer-icon email-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </span>
+      <span class="developer-info">
+        <strong>Email</strong>
+        <small>Kirim pesan melalui email</small>
+      </span>
+      <span class="developer-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="developer-card" href="https://t.me/DziiBocchi" target="_blank" rel="noopener noreferrer">
+      <span class="developer-icon telegram-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z"/><path d="m10.1 13.9 4.8-5"/></svg>
+      </span>
+      <span class="developer-info">
+        <strong>Telegram</strong>
+        <small>@DziiBocchi</small>
+      </span>
+      <span class="developer-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>Tiktok @xdziik._ || Made by ClaudeAI</footer>
+<script src="script.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
